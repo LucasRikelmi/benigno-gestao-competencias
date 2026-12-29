@@ -36,6 +36,20 @@ class PgPainelRepository {
    WHERE l.usuario_id=ANY($1::uuid[]) AND l.inicio_em<=now() AND (l.fim_em IS NULL OR l.fim_em>now())
    ORDER BY l.usuario_id,l.inicio_em DESC`,[ids]);return rows;
  }
+ // Nome e departamento atual (cadastro organizacional) para a tela do front.
+ async pessoasFront(ids){
+  if(!ids.length)return [];
+  const {rows}=await this.pool.query(`SELECT u.id AS usuario_id,c.nome,d.nome AS departamento FROM usuario u
+   LEFT JOIN cadastro_pessoa c ON c.usuario_id=u.id
+   LEFT JOIN lotacao l ON l.usuario_id=u.id AND l.fim IS NULL
+   LEFT JOIN departamento d ON d.id=l.departamento_id
+   WHERE u.id=ANY($1::uuid[])`,[ids]);return rows;
+ }
+ async alertasAbertos(ids){
+  if(!ids.length)return [];
+  const {rows}=await this.pool.query(`SELECT DISTINCT ON (colaborador_id) id,colaborador_id,tipo FROM alerta
+   WHERE colaborador_id=ANY($1::uuid[]) AND situacao='aberto' ORDER BY colaborador_id,criado_em DESC`,[ids]);return rows;
+ }
  async pending(){const {rows}=await this.pool.query('SELECT COUNT(*)::int AS total FROM painel_semana_pendente');return rows[0].total;}
  // Reconstrucao diaria: os ultimos 26 periodos corridos para TODOS usuarios ativos.
  // A cache e derivada, preserva originais, e nao executa ao abrir o painel.

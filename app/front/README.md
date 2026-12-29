@@ -7,10 +7,11 @@ HTML, CSS e JavaScript sem framework (DA13), módulos ES, roteador por hash e se
 ```
 cd app/front
 node dev/servidor.mjs        # PORTA (8080), HOST (127.0.0.1), JANELA=encerrada, LIMITE_LOGIN (5), BLOQUEIO_S (900)
+API_ALVO=http://127.0.0.1:3300 node dev/servidor.mjs   # repassa /api ao back-end real (app/back), sem a API simulada
 # abrir http://127.0.0.1:8080/
 ```
 
-`dev/servidor.mjs` serve os estáticos e uma API local que segue as rotas de `js/api.js`, só para desenvolver e testar enquanto o back-end (M3) não entrega. O cliente é o mesmo de produção: login real pelo formulário, sessão por cookie HttpOnly, 401/404/409/429 vindos do servidor. Senha de desenvolvimento: `senha-dev-123`, com ana.souza (colaborador), rafael.torres (gestor), marina.costa (rh), helena.martins (diretoria) e sergio.dias (administracao), todos `@empresa.com.br`.
+`dev/servidor.mjs` serve os estáticos e uma API local que segue as rotas de `js/api.js`, para desenvolver e testar sem banco. Com `API_ALVO`, o mesmo servidor repassa `/api` ao back-end real na mesma origem, como o Nginx. O cliente é o mesmo de produção: login real pelo formulário, sessão por cookie HttpOnly, 401/404/409/429 vindos do servidor. Senha de desenvolvimento: `senha-dev-123`, com ana.souza (colaborador), rafael.torres (gestor), marina.costa (rh), helena.martins (diretoria) e sergio.dias (administracao), todos `@empresa.com.br`.
 
 O login simula a limitação de tentativas: depois de `LIMITE_LOGIN` falhas seguidas da mesma origem, responde 429 com `Retry-After: BLOQUEIO_S` até o prazo acabar. A chave é a origem, não a conta, porque o plano (3.3) não adota bloqueio por conta (P04). A tela TL-01 mostra o prazo que vier no `Retry-After` (segundos ou data HTTP) e, sem o cabeçalho, uma mensagem genérica sem duração. O diretório `dev/` não entra no build.
 
@@ -39,12 +40,13 @@ O build nunca apaga um diretório inteiro. `build-info.json` guarda a lista exat
 ```
 CHROME_PATH=/usr/bin/google-chrome python3 -I testes/estados.py     # login real (401 e 429), 9 estados, TL-07, 404 do servidor, sessão expirada, rótulos, h1 único
 CHROME_PATH=/usr/bin/google-chrome python3 -I testes/varredura.py   # sem rolagem horizontal da página em 360, 390, 768, 1024, 1280 e 1920 px; erros de console
+BASE=http://127.0.0.1:8095 CHROME_PATH=/usr/bin/google-chrome python3 -I testes/back-real.py   # contra a API real e o PostgreSQL (passo a passo em app/back/README.md)
 BASE=https://127.0.0.1:8443 AXE=<axe.min.js> CHROME_PATH=... python3 -I testes/nginx.py   # contra um Nginx real: CSP, proxy /api, axe WCAG 2.1 AA, só teclado, árvore de acessibilidade
 ```
 
 `testes/nginx.py` não sobe nada: precisa do build servido por um Nginx (exemplo testado em `dev/nginx-exemplo.conf`, TLS 1.3, CSP sem `unsafe-inline`) e da API atrás de `/api`. O axe-core é opcional (`npm install axe-core`, caminho em `AXE`). A árvore de acessibilidade de cada tela vai para `/tmp/shots-front/arvore-*.txt`.
 
-Sobem `dev/servidor.mjs` sozinhos. Exigem Node, Python com Playwright e um Chrome. Verificam estrutura e comportamento. Não substituem teste com leitor de tela.
+`estados.py` e `varredura.py` sobem `dev/servidor.mjs` sozinhos; `back-real.py` e `nginx.py` usam servidores já no ar. Exigem Node, Python com Playwright e um Chrome. Verificam estrutura e comportamento. Não substituem teste com leitor de tela.
 
 ## Estrutura
 

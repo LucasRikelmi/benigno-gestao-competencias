@@ -34,16 +34,36 @@ node dev/servidor.mjs   # http://127.0.0.1:8080/
 
 Usuários de teste em [app/front/README.md](app/front/README.md).
 
-**Back-end** (Node.js 20 ou superior e PostgreSQL): configure o `.env` a partir de `app/back/.env.example` e siga [app/back/README.md](app/back/README.md). As migrações estão em `app/back/database/`.
+**Sistema completo** (Node.js 20 ou superior e PostgreSQL): o front em `app/front` repassa `/api` para a API real em `app/back`, na mesma origem, como o Nginx faz em produção. Passo a passo em [app/back/README.md](app/back/README.md#teste-ponta-a-ponta-front--api--postgresql).
 
-> **Situação:** o front e o back foram integrados à `main` na unificação, **sem execução nem teste nessa etapa**. O PR do front não havia sido mergeado no repositório original e o back-end não tinha PR.
+## Testes
 
-## Equipe
+Executados em 29/12/2026, com Node.js 22 e PostgreSQL 18:
 
-- Lucas Rikelmi (`LucasRikelmi`)
-- Grazieli da Silva Macedo (`grazidsm`)
-- André Alancardete (`alancardete`)
-- Kamilly Benigno (`kamy-beningo`)
+| O quê | Resultado |
+|---|---|
+| Migrações do banco (`schema.sql` e `002` a `017`) em banco vazio | aplicadas sem erro |
+| Testes de unidade do back-end (`npm test` em `app/back`) | 154 de 154 |
+| Front contra a API real e o PostgreSQL (`testes/back-real.py`) | 26 de 26 |
+| Estados das telas com a API simulada (`testes/estados.py`) | sem falhas |
+| Layout de 360 a 1920 px e console (`testes/varredura.py`) | sem problemas |
+
+O teste ponta a ponta entra com os cinco perfis e grava check-in, meta, pessoa, pergunta, parâmetros e perfil no banco. Ele também confere o painel da equipe, o log de acesso, a resposta 404 para tela de outro perfil, a recusa de e-mail duplicado (409), a proteção CSRF (403) e o 401 sem sessão.
+
+Não testado aqui: o Nginx com TLS (`testes/nginx.py` precisa de um Nginx real, com o modelo em `app/front/dev/nginx-exemplo.conf`), carga e concorrência.
+
+## Equipe e autoria
+
+Autoria conforme o histórico de commits e os itens originais:
+
+| Pessoa | Parte |
+|---|---|
+| Lucas Rikelmi (`LucasRikelmi`) | Documento de arquitetura (`aps/`, maior parte), front-end (`app/front/`), unificação dos repositórios, demonstração e testes ponta a ponta |
+| Kamilly Benigno (`kamy-beningo`) | API e banco de dados (`app/back/`) e integração inicial com o front; contribuições na APS |
+| Grazieli da Silva Macedo (`grazidsm`) | Engenharia de requisitos (`requisitos/`) e quadro Benigno.log; contribuições na APS |
+| André Alancardete (`alancardete`) | Revisão do back-end; contribuições na APS |
+
+O front-end foi desenvolvido com o Claude (ver Uso de IA); por isso parte dos commits de `app/front/` está em nome de `Claude`.
 
 ## Origem e rastreabilidade
 

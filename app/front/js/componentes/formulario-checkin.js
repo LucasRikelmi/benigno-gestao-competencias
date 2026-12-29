@@ -8,7 +8,8 @@ export function formularioCheckin(ctx, dados) {
   const form = h('form', { novalidate: true, class: 'cartao', 'aria-labelledby': 'cab-checkin' });
   let valores = { humor: '', carga: '', obstaculo: '', comentario: '', metas: {} };
   dados.metas.forEach(m => { valores.metas[m.id] = m.progresso; });
-  if (dados.enviado) valores = { ...valores, ...dados.enviado };
+  // Meta criada depois do envio não tem progresso salvo: mantém o valor atual dela em vez de "undefined%".
+  if (dados.enviado) valores = { ...valores, ...dados.enviado, metas: { ...valores.metas, ...(dados.enviado.metas || {}) } };
 
   const desenhar = (erros = {}) => {
     const lista = Object.entries(erros);

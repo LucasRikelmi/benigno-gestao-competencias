@@ -2,6 +2,8 @@
 
 **Status:** patch de integracao para testes, NAO homologado e NAO pronto para merge.
 
+> **Atualização em 29/12/2026:** integrado à `main` e verificado. As migrações 013–017 aplicam sem erro em PostgreSQL 18, a suíte do back passa (154 testes) e o front passa 26 de 26 verificações contra a API real (`app/front/testes/back-real.py`), incluindo o painel no formato do front. Itens ainda abertos desta lista: 5 (latência sob concorrência), 6 (Nginx com TLS) e 7 (schemas exatos do OpenAPI). Passo a passo em [README.md](README.md#teste-ponta-a-ponta-front--api--postgresql).
+
 ## Mudancas implementadas
 
 - `POST /api/auth/login` usa `email/senha`, Argon2id (servico preexistente), cookie existente, resposta `nome/perfil`.

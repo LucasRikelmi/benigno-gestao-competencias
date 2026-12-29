@@ -42,11 +42,11 @@ export async function telaPainel(ctx) {
           { rotulo: 'Humor (4 sem.)', celula: p => humorSeq(p.humor, p.nome) },
           { rotulo: 'Carga atual', celula: p => p.carga },
           { rotulo: 'Carga pesada recorrente', celula: p => p.cargaRecorrente || '—' },
-          { rotulo: 'Progresso das metas', celula: p => h('div', { class: 'barra-origem' }, barraProgresso(p.progresso, `Progresso de ${p.nome}`), selo(p.origem, p.origem.startsWith('Validado') ? 'ok' : 'neutro')) },
+          { rotulo: 'Progresso das metas', celula: p => p.progresso == null ? h('span', { class: 'ajuda' }, p.origem) : h('div', { class: 'barra-origem' }, barraProgresso(p.progresso, `Progresso de ${p.nome}`), selo(p.origem, p.origem.startsWith('Validado') ? 'ok' : 'neutro')) },
           { rotulo: 'Alerta', celula: p => p.alerta ? selo(p.alerta, 'aviso', '⚠') : 'Nenhum' },
           { rotulo: 'Ações', celula: p => [
             p.alertaId && h('a', { class: 'btn btn-alerta', href: `#alerta?id=${p.alertaId}`, 'aria-label': `Ver alerta de ${p.nome}` }, h('span', { 'aria-hidden': 'true' }, '⚠'), 'Ver alerta'),
-            !rh && !p.origem.startsWith('Validado') && h('a', { class: 'btn btn-secundario', href: '#metas', 'aria-label': `Validar progresso de ${p.nome}` }, h('span', { 'aria-hidden': 'true' }, '✓'), 'Validar')] }
+            !rh && p.origem.startsWith('Informado') && h('a', { class: 'btn btn-secundario', href: '#metas', 'aria-label': `Validar progresso de ${p.nome}` }, h('span', { 'aria-hidden': 'true' }, '✓'), 'Validar')] }
         ],
         linhas: d.equipe
       })),

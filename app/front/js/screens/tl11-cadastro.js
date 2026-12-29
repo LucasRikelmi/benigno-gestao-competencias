@@ -54,7 +54,7 @@ export async function telaCadastro() {
       avisoSlot.replaceChildren(aviso('ok', 'Pessoa cadastrada', `${v.nome} foi incluída no cadastro.`));
       focarAviso(avisoSlot); anunciar('Pessoa cadastrada.');
     } catch (e) {
-      if (e instanceof ApiError && e.status === 409) desenharForm(v, { email: 'Este e-mail já está cadastrado.' }); // estado "TL-11 e-mail duplicado"
+      if (e instanceof ApiError && e.status === 409) { avisoSlot.replaceChildren(); desenharForm(v, { email: 'Este e-mail já está cadastrado.' }); } // estado "TL-11 e-mail duplicado"
       else { desenharForm(v); avisoSlot.replaceChildren(aviso('erro', 'Não foi possível cadastrar', 'Tente novamente.')); focarAviso(avisoSlot); }
     }
   });

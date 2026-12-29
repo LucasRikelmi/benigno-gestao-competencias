@@ -5,7 +5,7 @@ const { requireSession } = require('./middleware/requireSession');
 const { errorHandler } = require('./utils/errors');
 const { createCsrfProtection } = require('./middleware/csrf');
 const { perfilMaisAlto } = require('./services/PerfilService');
-function createApp(authenticationService, sessionService, {secureCookies=process.env.NODE_ENV==='production', access=null,checkins=null,metas=null,progressos=null,painel=null,alertas=null,acoes=null,organizacao=null,frontIntegration=null,loginRateLimiter=null,csrfSecret=process.env.CSRF_SECRET||'development-only-secret-please-change-now-123456',publicOrigin=process.env.PUBLIC_ORIGIN}={}) {
+function createApp(authenticationService, sessionService, {secureCookies=true, access=null,checkins=null,metas=null,progressos=null,painel=null,alertas=null,acoes=null,organizacao=null,frontIntegration=null,loginRateLimiter=null,csrfSecret=process.env.CSRF_SECRET||'development-only-secret-please-change-now-123456',publicOrigin=process.env.PUBLIC_ORIGIN}={}) {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 'loopback');

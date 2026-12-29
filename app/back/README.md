@@ -4,6 +4,39 @@
 
 > **Nova entrega — Lista B / Painel da equipe:** consulte [README_PAINEL.md](README_PAINEL.md) para instalação, rotas, testes, rastreabilidade e pendências.
 
+## Teste ponta a ponta (front + API + PostgreSQL)
+
+Verificado em 29/12/2026 (Node.js 22, PostgreSQL 18): as 17 migrações aplicam sem erro em banco vazio, `npm test` passa 154 de 154 e o front passa 26 de 26 verificações contra esta API (`app/front/testes/back-real.py`).
+
+```bash
+# 1. Banco vazio e migrações (na ordem do package.json)
+export DATABASE_URL=postgresql://aps_auth:SENHA@127.0.0.1:5432/aps_auth
+for f in schema 002_sessions 003_authorization 004_checkin 005_metas 006_progresso 007_painel \
+         008_alertas_lembretes 009_acoes_acompanhamento 010_cadastro_organizacional 011_seguranca_login \
+         012_integracao_front 013_front_integration 014_tratamento_alerta 015_checkin_front 016_meta_front 017_cadastro_front; do
+  psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/$f.sql
+done
+
+# 2. Pessoas de desenvolvimento (os mesmos e-mails da API simulada do front)
+npm ci
+SEED_SENHA=senha-dev-123 npm run db:seed-dev
+
+# 3. API e front na mesma origem (o servidor do front repassa /api, papel do Nginx)
+PUBLIC_ORIGIN=http://127.0.0.1:8095 PORT=3300 npm start
+cd ../front && API_ALVO=http://127.0.0.1:3300 PORTA=8095 node dev/servidor.mjs   # http://127.0.0.1:8095
+
+# 4. Teste ponta a ponta (Python com Playwright); AGREGAR atualiza o painel antes de conferi-lo
+BASE=http://127.0.0.1:8095 AGREGAR="cd ../back && npm run painel:refresh" python3 testes/back-real.py
+```
+
+O teste grava dados: use um banco de teste. O painel lê agregados (`painel_semana_usuario`), atualizados por `npm run painel:refresh`.
+
+Ajustes feitos nessa verificação:
+
+- `GET /api/painel` devolve o formato da tela TL-06 (`src/services/PainelFront.js`); `GET /api/painel/equipe` mantém o formato original.
+- O cookie de sessão sai sempre com `Secure`, exigido pelo prefixo `__Host-`; sem ele o navegador descartava o cookie fora de produção. Em `http://127.0.0.1` e `localhost` o navegador aceita cookies `Secure`.
+- `scripts/seed-dev.js` (`npm run db:seed-dev`) cria as pessoas, perfis, lotação e equipe de desenvolvimento; recusa rodar com `NODE_ENV=production`.
+
 # Atualização: Lista B — Metas
 
 Leia **README_METAS.md** para os endpoints, regras, comandos e limitações de RF03/UC02.
@@ -178,6 +211,8 @@ npm test
 ```
 
 Foram executados **26 testes de unidade no ambiente de geração**: 8 da Lista A, 10 da Lista B e 8 da Lista C; todos aprovados. Testes de integração com PostgreSQL real, carga, expiração real, cookie no navegador, autorização concorrente e implantação Nginx **ainda pendentes**.
+
+**Atualização em 29/12/2026:** PostgreSQL real, cookie no navegador e o front completo foram verificados (ver Teste ponta a ponta, no início). Continuam pendentes carga, autorização concorrente e Nginx com TLS.
 
 ## Encaminhamento para GitHub
 

@@ -8,6 +8,8 @@ Especificação de requisitos (ERS/IEEE 830 ou EOR), diagramas e descrições de
 
 - [ERS_Sistema_Gestao_Pessoas_RH_Solucoes - revisada.docx](./ERS_Sistema_Gestao_Pessoas_RH_Solucoes%20-%20revisada.docx)
 - [Casos-de-Uso-Benigno-Solucoes.docx](./Casos-de-Uso-Benigno-Solucoes.docx)
+- [ERS_Sistema_Gestao_Pessoas_RH_Solucoes.docx](./ERS_Sistema_Gestao_Pessoas_RH_Solucoes.docx): ERS antes da revisão. Estava só como anexo em [#26](https://github.com/LucasRikelmi/benigno-gestao-competencias/issues/26).
+- [Benigno-Solucoes-Historias-de-Usuario.pdf](./Benigno-Solucoes-Historias-de-Usuario.pdf): histórias de usuário e critérios de aceitação. Estava só como anexo em [#8](https://github.com/LucasRikelmi/benigno-gestao-competencias/issues/8).
 
 ## Referências e andamento
 
