@@ -4,6 +4,8 @@ Projeto acadêmico da PUC Goiás (2026/2) para o cenário da **RH Soluções**: 
 
 **Demonstração:** https://lucasrikelmi.github.io/benigno-gestao-competencias/
 
+**Documento de arquitetura (Parte III, PDF):** [aps/documento/Benigno_Solucoes_Parte_III_Arquitetura_v10.pdf](aps/documento/Benigno_Solucoes_Parte_III_Arquitetura_v10.pdf)
+
 A demonstração é o front-end real com uma API simulada no navegador, com dados fictícios e sem banco. O painel "demo", no canto inferior, entra em cada perfil (Colaborador, Gestor, RH, Diretoria e Administração) e troca de perfil sem sair. Nada é gravado: ao recarregar, os dados voltam ao estado inicial. Ela mostra as telas e as regras do cliente. Não demonstra o back-end, a persistência nem a segurança do servidor.
 
 ## Quadros Kanban (GitHub Projects)

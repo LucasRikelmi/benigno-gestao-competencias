@@ -1,5 +1,7 @@
 # Documento final (G8)
 
+> **Parte III, versão entregue:** [Benigno_Solucoes_Parte_III_Arquitetura_v10.pdf](Benigno_Solucoes_Parte_III_Arquitetura_v10.pdf) (282 páginas). Arquitetura e desenho detalhado: contexto, contêineres, componentes e código no modelo C4, decisões arquiteturais, telas TL-01 a TL-17, rastreabilidade e apêndices. Montado em Word a partir das seções 4.1 a 4.23 (`docs/secoes/`); item 4.18 da WBS.
+
 O PDF de entrega é gerado a partir dos `.md` dos itens, sem copiar texto à mão.
 
 | Arquivo | Papel |
