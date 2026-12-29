@@ -19,9 +19,10 @@ Os quadros continuam nos repositórios de origem e apontam para as issues e os P
 |---|---|
 | [requisitos/](requisitos/) | Engenharia de requisitos: visão, especificação, casos de uso, custos, questionários, entrevistas e protótipo |
 | [aps/](aps/) | Documento de arquitetura web (seções, diagramas, gestão e apêndices) |
-| [docs/](docs/) | Telas do protótipo, diagramas de estado e seções do front-end |
+| [docs/](docs/) | Telas do protótipo, diagramas de estado, seções do documento (`docs/secoes/`) e documentação do banco (`docs/banco/`) |
+| [db/](db/) | Banco de dados do recorte: DDL, seed de demonstração, regras, retenção, agregados e testes em SQL |
 | [app/front/](app/front/) | Front-end em HTML, CSS e JavaScript sem framework |
-| [app/back/](app/back/) | API em Node.js/Express com PostgreSQL |
+| [app/back/](app/back/) | API em Node.js/Express com PostgreSQL; itens 3.1 a 3.13 em `app/back/docs/itens/` |
 
 ## Como executar
 
@@ -59,9 +60,9 @@ Autoria conforme o histórico de commits e os itens originais:
 | Pessoa | Parte |
 |---|---|
 | Lucas Rikelmi (`LucasRikelmi`) | Documento de arquitetura (`aps/`, maior parte), front-end (`app/front/`), unificação dos repositórios, demonstração e testes ponta a ponta |
-| Kamilly Benigno (`kamy-beningo`) | API e banco de dados (`app/back/`) e integração inicial com o front; contribuições na APS |
-| Grazieli da Silva Macedo (`grazidsm`) | Engenharia de requisitos (`requisitos/`) e quadro Benigno.log; contribuições na APS |
-| André Alancardete (`alancardete`) | Revisão do back-end; contribuições na APS |
+| Kamilly Benigno (`kamy-beningo`) | API (`app/back/`, itens 3.1 a 3.13) e integração inicial com o front; contribuições na APS |
+| Grazieli da Silva Macedo (`grazidsm`) | Engenharia de requisitos (`requisitos/`) e quadro Benigno.log; seções 4.1 a 4.23 do documento (`docs/secoes/`) |
+| André Alancardete (`alancardete`) | Banco de dados (`db/` e `docs/banco/`, itens 1.1 a 1.9) e revisão do back-end; contribuições na APS |
 
 O front-end foi desenvolvido com o Claude (ver Uso de IA); por isso parte dos commits de `app/front/` está em nome de `Claude`.
 
@@ -73,7 +74,8 @@ Este repositório unifica [aps-arquitetura](https://github.com/LucasRikelmi/aps-
 - [109 issues](https://github.com/LucasRikelmi/benigno-gestao-competencias/issues?q=is%3Aissue) e [126 PRs](https://github.com/LucasRikelmi/benigno-gestao-competencias/pulls?q=is%3Apr) foram recriados. Como recriação, constam no GitHub em nome de `LucasRikelmi` e com a data de 29/12/2026.
 - Autor, datas, aprovações, merge e responsáveis originais estão no topo de cada item. Aprovações aparecem como texto; itens sem aprovação registrada estão indicados.
 - Filtros: `label:origem:aps`, `label:origem:benigno` e, nos PRs, `label:autor:<login>`.
-- PRs apontam para branches `pr/<origem>-<número>/base`, e não para a `main`. As demais branches originais têm o prefixo `aps/` ou `benigno/`.
+- Os PRs já mergeados na origem apontam para branches `pr/<origem>-<número>/base`. As demais branches originais têm o prefixo `aps/` ou `benigno/`.
+- 73 PRs ficaram abertos na origem, sem aprovação registrada. Na unificação, `LucasRikelmi` os aprovou e mergeou na `main` em 29/12/2026, com um comentário em cada PR. O do front-end (#2) foi fechado sem merge porque o conteúdo já estava na `main`. Arquivos que esses PRs criavam na raiz foram movidos para `requisitos/00-gerenciamento/issues/` e `app/back/docs/itens/`.
 
 ## Uso de IA
 
