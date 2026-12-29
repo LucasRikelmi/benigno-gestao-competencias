@@ -10,6 +10,7 @@
     "test": "node --test tests/*.test.js",
     "db:init": "psql \"$DATABASE_URL\" -f database/schema.sql",
     "user:create": "node scripts/create-user.js",
+    "db:seed-dev": "node scripts/seed-dev.js",
     "db:sessions": "psql \"$DATABASE_URL\" -f database/002_sessions.sql",
     "profile:change": "node scripts/change-profile.js",
     "user:deactivate": "node scripts/deactivate-user.js",

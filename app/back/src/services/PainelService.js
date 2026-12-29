@@ -1,5 +1,7 @@
 const crypto=require('node:crypto');
 const {formatWeeks}=require('./PainelPolicy');
+const {montar}=require('./PainelFront');
+const {windowIsOpen}=require('./IsoWeek');
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 class PainelError extends Error{constructor(status,message){super(message);this.status=status;}}
 class PainelService{
@@ -25,6 +27,13 @@ class PainelService{
   this.record(identity,'permitido',ownerId);
   return {usuario_id:ownerId,...view,alertas:[],alertas_status:'pendente_integracao_RF07',
     aviso_atualizacao:'agregados atualizados em rotina; mudanças recentes podem ainda não aparecer'};
+ }
+ // Formato da tela TL-06 do front. A autorização e o log são os de team().
+ async front(identity,escopo){
+  const team=await this.team(identity);
+  const ids=team.pessoas.map(p=>p.usuario_id);
+  const [pessoas,alertas,state]=await Promise.all([this.repo.pessoasFront(ids),this.repo.alertasAbertos(ids),this.repo.actor(identity)]);
+  return montar({team,pessoas,alertas,escopo,rh:Boolean(state?.rh),janelaAberta:windowIsOpen(new Date())});
  }
  async team(identity){
   let state;

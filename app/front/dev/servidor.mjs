@@ -7,6 +7,7 @@
 //   node dev/servidor.mjs                    -> http://127.0.0.1:8080
 //   PORTA=9000 JANELA=encerrada node dev/servidor.mjs
 //   LIMITE_LOGIN=3 BLOQUEIO_S=60 node dev/servidor.mjs   (simulação do 429 no login, ver abaixo)
+//   API_ALVO=http://127.0.0.1:3000 node dev/servidor.mjs  (repassa /api ao back-end real, como o Nginx)
 // Os dados e as rotas fictícias ficam em api-ficticia.mjs, compartilhado com a demonstração estática (demo/).
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -69,11 +70,22 @@ async function estatico(req, res, caminho) {
   } catch { res.writeHead(404); res.end('Não encontrado'); }
 }
 
+// Com API_ALVO, /api vai para o back-end real na mesma origem, sem a API fictícia (papel do Nginx, DA13).
+const ALVO = process.env.API_ALVO ? new URL(process.env.API_ALVO) : null;
+function repassar(req, res) {
+  const r = http.request({ host: ALVO.hostname, port: ALVO.port, method: req.method, path: req.url, headers: { ...req.headers, host: ALVO.host } }, resp => {
+    res.writeHead(resp.statusCode, resp.headers); resp.pipe(res);
+  });
+  r.on('error', () => json(res, 502, { mensagem: 'Back-end indisponível.' }));
+  req.pipe(r);
+}
+
 http.createServer((req, res) => {
   const { pathname } = new URL(req.url, 'http://x');
-  if (pathname.startsWith('/api/')) return api(req, res, pathname.slice(4));
+  if (pathname.startsWith('/api/')) return ALVO ? repassar(req, res) : api(req, res, pathname.slice(4));
   return estatico(req, res, pathname);
 }).listen(PORTA, HOST, () => {
   console.log(`Servidor de desenvolvimento em http://${HOST}:${PORTA}  (janela do check-in: ${janelaAberta ? 'aberta' : 'encerrada'})`);
-  console.log(`Credenciais de desenvolvimento: senha "${SENHA_DEV}" para ${API.emailsAtivos().join(', ')}`);
+  if (ALVO) console.log(`API real em ${ALVO.origin} (a API fictícia está desligada)`);
+  else console.log(`Credenciais de desenvolvimento: senha "${SENHA_DEV}" para ${API.emailsAtivos().join(', ')}`);
 });
