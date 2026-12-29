@@ -20,7 +20,7 @@ O login simula a limitação de tentativas: depois de `LIMITE_LOGIN` falhas segu
 DEMO_DIST=<diretório vazio fora de app/front> node demo/build-demo.mjs
 ```
 
-Gera o build normal e acrescenta `demo/api-demo.js`, que intercepta as chamadas a `API_BASE` e responde com a mesma API fictícia de `dev/servidor.mjs` (`dev/api-ficticia.mjs`), no próprio navegador. O cliente em `js/` é o mesmo de produção. A faixa de demonstração preenche o login de cada perfil. O workflow `.github/workflows/demo.yml` publica a demonstração a cada push na `main` que altera `app/front/`.
+Gera o build normal e acrescenta `demo/api-demo.js`, que intercepta as chamadas a `API_BASE` e responde com a mesma API fictícia de `dev/servidor.mjs` (`dev/api-ficticia.mjs`), no próprio navegador. O cliente em `js/` é o mesmo de produção. O painel "demo" entra em cada perfil e troca de perfil sem sair. O workflow `.github/workflows/demo.yml` publica a demonstração a cada push na `main` que altera `app/front/`.
 
 Diferenças em relação ao servidor de desenvolvimento: a sessão fica numa variável da página, sem cookie HttpOnly, e os dados voltam ao inicial ao recarregar. `?janela=encerrada` na URL simula a janela de check-in fechada. `build.mjs` sozinho não leva `demo/` nem `dev/` para a saída de produção.
 
