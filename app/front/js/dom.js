@@ -121,7 +121,8 @@ export function confirmar({ titulo, texto, rotuloOk, perigo = false }) {
 }
 
 // Selo de situação: texto sempre presente, cor só reforça (RNF08).
-export const selo = (texto, tipo = 'neutro') => h('span', { class: `selo selo-${tipo}` }, texto);
+export const selo = (texto, tipo = 'neutro', icone) =>
+  h('span', { class: `selo selo-${tipo}` }, icone && h('span', { class: 'selo-icone', 'aria-hidden': 'true' }, icone), texto);
 
 // Cartão-resumo (indicador, valor e nota).
 export const cartaoMini = (titulo, valor, nota) =>

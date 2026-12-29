@@ -2,6 +2,10 @@
 
 Projeto acadêmico da PUC Goiás (2026/2) para o cenário da **RH Soluções**: metas, competências, desempenho e satisfação de colaboradores. Sistema análogo de referência: Culture Amp.
 
+**Demonstração:** https://lucasrikelmi.github.io/benigno-gestao-competencias/
+
+A demonstração é o front-end real com uma API simulada no navegador, com dados fictícios e sem banco. A faixa no topo preenche o login de cada perfil (Colaborador, Gestor, RH, Diretoria e Administração). Nada é gravado: ao recarregar, os dados voltam ao estado inicial. Ela mostra as telas e as regras do cliente. Não demonstra o back-end, a persistência nem a segurança do servidor.
+
 ## Estrutura
 
 | Pasta | Conteúdo |

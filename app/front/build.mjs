@@ -28,7 +28,7 @@ if (destino === aqui || aqui.startsWith(destino + sep) || destino.startsWith(aqu
   || destino === resolve('/')) {
   falhar(`Destino inseguro: ${destino}`);
 }
-const EXCLUIR = new Set(['build.mjs', 'README.md', 'dist', 'node_modules', 'docs', 'testes', 'dev', 'config.js']);
+const EXCLUIR = new Set(['build.mjs', 'README.md', 'dist', 'node_modules', 'docs', 'testes', 'dev', 'demo', 'config.js']);
 
 // Lista relativa (separador "/") de tudo que existe sob d, sem seguir links simbólicos.
 function listar(d) {

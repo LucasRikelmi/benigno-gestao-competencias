@@ -31,6 +31,7 @@ function casca(rota, conteudo) {
     h('header', { class: 'topo' },
       logotipo(),
       h('div', { class: 'topo-direita' },
+        rota.rastro && h('span', { class: 'rastro' }, `${rota.tl} · ${rota.rastro}`),
         h('span', { class: 'selo-perfil' }, ROTULO_PERFIL[sessao.perfil]),
         h('span', { class: 'nome' }, sessao.nome),
         sair)),
