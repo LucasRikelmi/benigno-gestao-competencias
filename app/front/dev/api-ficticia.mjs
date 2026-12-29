@@ -99,12 +99,13 @@ export function criarApiFicticia({
       { id: 10, departamento: 'Operações', nome: 'Elisa Prado', humor: [3, 3, 4, 3], carga: 'Pesada', cargaRecorrente: '3 de 8 sem.', progresso: 60, origem: 'Informado pelo colaborador', alerta: null },
       { id: 12, departamento: 'Operações', nome: 'Gabriela Reis', humor: [5, 4, 4, 4], carga: 'Leve', cargaRecorrente: '0 de 8 sem.', progresso: 90, origem: 'Validado pelo gestor', alerta: null },
       { id: 13, departamento: 'Operações', nome: 'Heitor Alves', humor: [3, 3, 3, 3], carga: 'Pesada', cargaRecorrente: '2 de 8 sem.', progresso: 55, origem: 'Informado pelo colaborador', alerta: null },
-      { id: 11, departamento: 'Comercial', nome: 'Fábio Nunes', humor: [4, 3, 4, null], carga: 'Sem resposta', cargaRecorrente: '1 de 8 sem.', progresso: 70, origem: 'Validado pelo gestor', alerta: null }
+      { id: 11, departamento: 'Operações', nome: 'Fábio Nunes', humor: [4, 3, 4, null], carga: 'Sem resposta', cargaRecorrente: '1 de 8 sem.', progresso: 70, origem: 'Validado pelo gestor', alerta: null },
+      { id: 14, departamento: 'Comercial', nome: 'Igor Santana', humor: [4, 4, 3, 4], carga: 'Normal', cargaRecorrente: '1 de 8 sem.', progresso: 65, origem: 'Validado pelo gestor', alerta: null }
     ];
     const filtrada = perfil === 'rh' && escopo && escopo !== 'Todos os departamentos' ? lista.filter(p => p.departamento === escopo) : perfil === 'rh' ? lista : lista.filter(p => p.departamento === 'Operações');
     return { semana: 46, periodo: '9 a 13/11/2026', janela: 'janela aberta até sexta, 18:00',
       escopos: perfil === 'rh' ? ['Todos os departamentos', 'Operações', 'Comercial'] : ['Minha equipe · Operações'],
-      respondentes: { responderam: 6, total: 8 }, progressoSemanal: [41, 42, 43, 44, 45, 46].map((semana, i) => ({ semana, progresso: [48, 50, 51, 53, 55, 57][i] })), humorMedio: '3,4', humorAnterior: '3,1', cargaPesada: 3, alertasAbertos: E.alertas.filter(a => a.status === 'aberto').length, equipe: filtrada };
+      respondentes: { responderam: filtrada.filter(p => p.humor.at(-1) !== null).length, total: filtrada.length }, progressoSemanal: [41, 42, 43, 44, 45, 46].map((semana, i) => ({ semana, progresso: [48, 50, 51, 53, 55, 57][i] })), humorMedio: '3,4', humorAnterior: '3,1', cargaPesada: 3, alertasAbertos: E.alertas.filter(a => a.status === 'aberto').length, equipe: filtrada };
   };
   const AGREGADOS = [
     { departamento: 'Operações', respondentes: 24, participacao: 88, humor: '3,4', cargaPesada: 31, progresso: 56 },
