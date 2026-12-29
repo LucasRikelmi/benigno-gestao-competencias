@@ -65,7 +65,7 @@ export function campo({ rotulo, nome, tipo = 'text', valor = '', obrigatorio = f
     ctl = h('input', { ...base, type: tipo, value: valor });
   }
   return h('div', { class: `campo${erro ? ' tem-erro' : ''}` },
-    h('label', { for: id }, rotulo, !marca ? null : obrigatorio ? h('span', { class: 'obrig' }, ' (obrigatório)') : ' (opcional)'),
+    h('label', { for: id }, rotulo, !marca ? null : obrigatorio ? h('span', { class: 'obrig' }, ' (obrigatório)') : h('span', { class: 'obrig' }, ' (opcional)')),
     ajuda && h('p', { id: idAjuda, class: 'ajuda' }, ajuda),
     ctl,
     erro && h('p', { id: idErro, class: 'msg-erro' }, h('span', { 'aria-hidden': 'true' }, '! '), erro));
@@ -75,7 +75,7 @@ export function campo({ rotulo, nome, tipo = 'text', valor = '', obrigatorio = f
 export function grupoRadio({ legenda, nome, opcoes, valor, obrigatorio = false, erro = '' }) {
   const idErro = uid('err');
   return h('fieldset', { class: `grupo${erro ? ' tem-erro' : ''}`, 'aria-describedby': erro ? idErro : null },
-    h('legend', null, legenda, obrigatorio ? h('span', { class: 'obrig' }, ' (obrigatório)') : ' (opcional)'),
+    h('legend', null, legenda, obrigatorio ? h('span', { class: 'obrig' }, ' (obrigatório)') : h('span', { class: 'obrig' }, ' (opcional)')),
     h('div', { class: 'opcoes' }, opcoes.map(o => {
       const id = uid(nome);
       return h('div', { class: 'opcao' },

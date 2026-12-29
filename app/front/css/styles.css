@@ -180,6 +180,42 @@ fieldset { border: 0; margin: 0 0 1.25rem; padding: 0; min-width: 0; }
   h1 { font-size: 1.45rem; }
 }
 @media (min-width: 1500px) { html { font-size: 17px; } .corpo { max-width: 1600px; } }
+/* Grade de campos alinhada por linha: rótulo, ajuda, controle e erro ocupam as mesmas faixas
+   em todas as colunas, então os controles ficam na mesma altura mesmo com rótulo em duas linhas. */
+@supports (grid-template-rows: subgrid) {
+  .grade-campos > .campo { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+  .grade-campos > .campo > label { grid-row: 1; align-self: end; }
+  .grade-campos > .campo > .ajuda { grid-row: 2; margin-top: 0; }
+  .grade-campos > .campo > :is(input, select, textarea) { grid-row: 3; }
+  .grade-campos > .campo > .msg-erro { grid-row: 4; }
+}
+
+/* Movimento: curto e discreto. Desligado por prefers-reduced-motion (regra abaixo). */
+@keyframes entrar-suave { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes crescer-barra { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+#conteudo > * { animation: entrar-suave .32s cubic-bezier(.2, .7, .2, 1) both; }
+#conteudo > :nth-child(2) { animation-delay: .04s; }
+#conteudo > :nth-child(3) { animation-delay: .08s; }
+#conteudo > :nth-child(4) { animation-delay: .12s; }
+#conteudo > :nth-child(5) { animation-delay: .16s; }
+#conteudo > :nth-child(n+6) { animation-delay: .2s; }
+.barra-preenchimento { transform-origin: left center; animation: crescer-barra .7s cubic-bezier(.2, .7, .2, 1) .15s both; }
+.grafico-barras li:nth-child(2) .barra-preenchimento { animation-delay: 0.21s; }
+.grafico-barras li:nth-child(3) .barra-preenchimento { animation-delay: 0.27s; }
+.grafico-barras li:nth-child(4) .barra-preenchimento { animation-delay: 0.33s; }
+.grafico-barras li:nth-child(5) .barra-preenchimento { animation-delay: 0.39s; }
+.grafico-barras li:nth-child(6) .barra-preenchimento { animation-delay: 0.45s; }
+.grafico-barras li:nth-child(7) .barra-preenchimento { animation-delay: 0.51s; }
+.grafico-barras li:nth-child(8) .barra-preenchimento { animation-delay: 0.57s; }
+.carregando { animation: aparecer .3s ease .15s both; }
+.btn, .menu a, .opcao label, .tabela tbody tr, input, select, textarea, .cartao-mini { transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, transform .15s ease; }
+.btn:not([disabled]):hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(15, 92, 82, .18); }
+.btn:not([disabled]):active { transform: translateY(0); box-shadow: none; }
+.tabela tbody tr:hover { background: #faf7f1; }
+input:focus, select:focus, textarea:focus { border-color: var(--primaria); box-shadow: 0 0 0 3px var(--primaria-clara); }
+.aviso { animation: entrar-suave .3s ease both; }
+
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 @media (forced-colors: active) { .opcao input:checked + label, .menu a[aria-current=page] { outline: 2px solid; } }
 
