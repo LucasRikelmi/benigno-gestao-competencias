@@ -1,0 +1,43 @@
+name: Demonstração (GitHub Pages)
+
+# Publica o front-end com a API fictícia rodando no navegador (app/front/demo/).
+# Não usa o back-end nem banco: os dados são fictícios e voltam ao inicial ao recarregar.
+on:
+  push:
+    branches: [main]
+    paths: ["app/front/**", ".github/workflows/demo.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Gera a demonstração
+        run: DEMO_DIST="$RUNNER_TEMP/site" node app/front/demo/build-demo.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

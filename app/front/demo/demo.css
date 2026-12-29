@@ -1,0 +1,8 @@
+/* Faixa da demonstração estática (GitHub Pages). Usa as variáveis de css/styles.css. */
+.demo-faixa { background: var(--aviso-fundo); color: var(--tinta); border-bottom: 1px solid var(--borda); padding: .5rem 1rem; font-size: .875rem; }
+.demo-faixa p { margin: 0 0 .25rem; }
+.demo-faixa p:last-child { margin: 0; }
+.demo-faixa button { font: inherit; color: var(--primaria-escura); background: var(--papel); border: 1px solid var(--borda); border-radius: 6px; padding: .125rem .5rem; margin: .125rem 0; cursor: pointer; }
+.demo-faixa button:hover { background: var(--primaria-clara); }
+.demo-faixa code { background: var(--papel); padding: 0 .25rem; border-radius: 4px; }
+.demo-faixa-compacta .demo-perfis { display: none; }

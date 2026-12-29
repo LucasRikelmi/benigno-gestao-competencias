@@ -14,6 +14,16 @@ node dev/servidor.mjs        # PORTA (8080), HOST (127.0.0.1), JANELA=encerrada,
 
 O login simula a limitação de tentativas: depois de `LIMITE_LOGIN` falhas seguidas da mesma origem, responde 429 com `Retry-After: BLOQUEIO_S` até o prazo acabar. A chave é a origem, não a conta, porque o plano (3.3) não adota bloqueio por conta (P04). A tela TL-01 mostra o prazo que vier no `Retry-After` (segundos ou data HTTP) e, sem o cabeçalho, uma mensagem genérica sem duração. O diretório `dev/` não entra no build.
 
+## Demonstração estática (GitHub Pages)
+
+```
+DEMO_DIST=<diretório vazio fora de app/front> node demo/build-demo.mjs
+```
+
+Gera o build normal e acrescenta `demo/api-demo.js`, que intercepta as chamadas a `API_BASE` e responde com a mesma API fictícia de `dev/servidor.mjs` (`dev/api-ficticia.mjs`), no próprio navegador. O cliente em `js/` é o mesmo de produção. A faixa de demonstração preenche o login de cada perfil. O workflow `.github/workflows/demo.yml` publica a demonstração a cada push na `main` que altera `app/front/`.
+
+Diferenças em relação ao servidor de desenvolvimento: a sessão fica numa variável da página, sem cookie HttpOnly, e os dados voltam ao inicial ao recarregar. `?janela=encerrada` na URL simula a janela de check-in fechada. `build.mjs` sozinho não leva `demo/` nem `dev/` para a saída de produção.
+
 ## Build dos estáticos (item 2.7)
 
 ```
@@ -44,6 +54,8 @@ Sobem `dev/servidor.mjs` sozinhos. Exigem Node, Python com Playwright e um Chrom
 | `js/rotas.js` | tabela de rotas (TL ↔ UC ↔ RF) e menu por perfil |
 | `js/api.js`, `js/errors.js` | cliente da API (fetch, mesma origem, cookie de sessão) |
 | `dev/servidor.mjs` | servidor local de desenvolvimento e teste; fora do build |
+| `dev/api-ficticia.mjs` | dados e rotas fictícias, compartilhados entre o servidor local e a demonstração |
+| `demo/` | demonstração estática (GitHub Pages); fora do build |
 | `js/dominio.js` | constantes e formatadores compartilhados (perfis, humor, carga, datas, e-mail) |
 | `js/dom.js` | primitivos: `h`, `campo`, `grupoRadio`, `botao`, `aviso`, `tabela`, `confirmar`, `focarAviso` |
 | `js/componentes/` | `barra-progresso`, `dialogo-valor`, `formulario-checkin` |
