@@ -8,6 +8,9 @@ Sínteses da elicitação, relação de requisitos, priorização MoSCoW, modela
 
 - [Modelo ER - Solucao unificada.pdf](./Modelo%20ER%20-%20Solucao%20unificada.pdf)
 - [Marco 3 - Consolidacao da Sintese (final).pdf](./Marco%203%20-%20Consolidacao%20da%20Sintese%20(final).pdf)
+- [Requisitos-Gerais-BenignoSolucoes.docx](./Requisitos-Gerais-BenignoSolucoes.docx): requisitos gerais consolidados. Estava só como anexo em [#6](https://github.com/LucasRikelmi/benigno-gestao-competencias/issues/6), [#9](https://github.com/LucasRikelmi/benigno-gestao-competencias/issues/9).
+- [Matriz-Rastreabilidade-BenignoSolucoes-v1.xlsx](./Matriz-Rastreabilidade-BenignoSolucoes-v1.xlsx): matriz de rastreabilidade, primeira versão. Estava só como anexo em [#12](https://github.com/LucasRikelmi/benigno-gestao-competencias/issues/12).
+- [Matriz-Rastreabilidade-BenignoSolucoes-v2.xlsx](./Matriz-Rastreabilidade-BenignoSolucoes-v2.xlsx): matriz de rastreabilidade, versão final. Estava só como anexo em [#12](https://github.com/LucasRikelmi/benigno-gestao-competencias/issues/12).
 
 ## Referências e andamento
 

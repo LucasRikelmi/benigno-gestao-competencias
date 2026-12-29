@@ -4,6 +4,10 @@
 
 Roteiros, registros e transcrições de entrevistas, sínteses e BPMN As-Is.
 
+## Arquivos disponíveis neste diretório
+
+- [Requisitos-Entrevistas-BenignoSolucoes.docx](./Requisitos-Entrevistas-BenignoSolucoes.docx): requisitos extraídos das entrevistas. Estava só como anexo em [#6](https://github.com/LucasRikelmi/benigno-gestao-competencias/issues/6), [#9](https://github.com/LucasRikelmi/benigno-gestao-competencias/issues/9).
+
 ## Referências e andamento
 
 - [Drive do projeto](https://drive.google.com/drive/folders/1FnTqOBS8O8YYcpYpFnBdATUqNcls-RNi)
