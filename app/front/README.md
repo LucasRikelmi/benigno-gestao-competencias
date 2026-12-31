@@ -58,6 +58,8 @@ BASE=https://127.0.0.1:8443 AXE=<axe.min.js> CHROME_PATH=... python3 -I testes/n
 | `dev/servidor.mjs` | servidor local de desenvolvimento e teste; fora do build |
 | `dev/api-ficticia.mjs` | dados e rotas fictícias, compartilhados entre o servidor local e a demonstração |
 | `demo/` | demonstração estática (GitHub Pages); fora do build |
+| `demo/previa/` | imagem de prévia do link (Open Graph, 1200x630) e o script que a gera a partir de uma captura real do painel |
+| `img/` | ícone da aba (SVG, com PNG de 32 e 180 px para navegadores antigos e iPhone) |
 | `js/dominio.js` | constantes e formatadores compartilhados (perfis, humor, carga, datas, e-mail) |
 | `js/dom.js` | primitivos: `h`, `campo`, `grupoRadio`, `botao`, `aviso`, `tabela`, `confirmar`, `focarAviso` |
 | `js/componentes/` | `barra-progresso`, `dialogo-valor`, `formulario-checkin` |

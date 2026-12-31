@@ -2,6 +2,8 @@
 
 Projeto acadêmico da PUC Goiás (2026/2) para o cenário da **RH Soluções**: metas, competências, desempenho e satisfação de colaboradores. Sistema análogo de referência: Culture Amp.
 
+[![Prévia da demonstração: painel da equipe do sistema RH Soluções](app/front/demo/previa/previa.png)](https://lucasrikelmi.github.io/benigno-gestao-competencias/)
+
 **Demonstração:** https://lucasrikelmi.github.io/benigno-gestao-competencias/
 
 **Documento de arquitetura (Parte III, PDF):** [aps/documento/Benigno_Solucoes_Parte_III_Arquitetura_v10.pdf](aps/documento/Benigno_Solucoes_Parte_III_Arquitetura_v10.pdf)

@@ -20,6 +20,21 @@ execFileSync(process.execPath, [join(front, 'build.mjs')], { stdio: 'inherit', e
 copyFileSync(join(front, 'dev', 'api-ficticia.mjs'), join(destino, 'api-ficticia.mjs'));
 copyFileSync(join(aqui, 'api-demo.js'), join(destino, 'api-demo.js'));
 copyFileSync(join(aqui, 'demo.css'), join(destino, 'demo.css'));
+copyFileSync(join(aqui, 'previa', 'previa.png'), join(destino, 'previa.png'));
+
+// Prévia do link (Open Graph): WhatsApp, LinkedIn, Slack e afins pedem URL absoluta da imagem.
+const URL_DEMO = (process.env.DEMO_URL || 'https://lucasrikelmi.github.io/benigno-gestao-competencias/').replace(/\/?$/, '/');
+const TITULO = 'RH Soluções · Gestão de competências';
+const TEXTO = 'Demonstração do sistema da RH Soluções: check-in semanal, painel da equipe, metas e alertas, com perfis de colaborador, gestor, RH e diretoria. Dados fictícios, API simulada no navegador.';
+const esc = t => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const og = [
+  ['property', 'og:type', 'website'], ['property', 'og:locale', 'pt_BR'], ['property', 'og:site_name', 'RH Soluções'],
+  ['property', 'og:url', URL_DEMO], ['property', 'og:title', TITULO], ['property', 'og:description', TEXTO],
+  ['property', 'og:image', `${URL_DEMO}previa.png`], ['property', 'og:image:width', '1200'], ['property', 'og:image:height', '630'],
+  ['property', 'og:image:alt', 'Painel da equipe do sistema RH Soluções, com humor, carga e progresso das metas'],
+  ['name', 'twitter:card', 'summary_large_image'], ['name', 'twitter:title', TITULO], ['name', 'twitter:description', TEXTO],
+  ['name', 'twitter:image', `${URL_DEMO}previa.png`]
+].map(([a, k, v]) => `<meta ${a}="${k}" content="${esc(v)}">`).join('\n  ');
 
 // api-demo.js precisa rodar antes de js/app.js: módulos executam na ordem do documento.
 const indice = join(destino, 'index.html');
@@ -29,7 +44,7 @@ if (!html.includes(app)) { console.error('index.html mudou: não achei o script 
 html = html
   .replace(app, `<script type="module" src="api-demo.js"></script>\n  ${app}`)
   .replace('<link rel="stylesheet" href="css/styles.css">', '<link rel="stylesheet" href="css/styles.css">\n  <link rel="stylesheet" href="demo.css">')
-  .replace('<title>', '<meta name="robots" content="noindex">\n  <title>Demonstração · ');
+  .replace('<title>', `<meta name="robots" content="noindex">\n  ${og}\n  <title>Demonstração · `);
 writeFileSync(indice, html);
 writeFileSync(join(destino, '.nojekyll'), '');
 console.log(`Demonstração gerada em ${destino}`);
